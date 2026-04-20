@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUNMAG / AK-47 — 칼라시니코프</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Black+Han+Sans&family=Noto+Serif+KR:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0d0b;
+      --bg2: #141210;
+      --surface: #1a1714;
+      --border: #2e2a24;
+      --accent: #c8902a;
+      --accent2: #8b1a1a;
+      --text: #d4c9b8;
+      --text-muted: #7a7060;
+      --text-bright: #ede5d4;
+      --mono: 'Share Tech Mono', monospace;
+      --display: 'Bebas Neue', sans-serif;
+      --display-ko: 'Black Han Sans', sans-serif;
+      --body-font: 'Noto Serif KR', serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+```
+/* ── HEADER ── */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(14,13,11,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: var(--display);
+  font-size: 2rem;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+}
+.issue-tag {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  padding: 6rem 2rem 4rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 50%, rgba(139,26,26,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(200,144,42,0.06) 0%, transparent 50%),
+    var(--bg);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(46,42,36,0.3) 60px),
+    repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(46,42,36,0.12) 60px);
+  pointer-events: none;
+}
+.hero-bg-text {
+  position: absolute;
+  right: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--display);
+  font-size: clamp(9rem, 22vw, 20rem);
+  color: rgba(200,144,42,0.04);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+.hero-content {
+  max-width: 820px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-label {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+.title-line {
+  font-family: var(--display-ko);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  line-height: 1;
+  color: var(--text-bright);
+  letter-spacing: -0.02em;
+  display: block;
+}
+.title-line.accent {
+  font-family: var(--display);
+  font-size: clamp(4.5rem, 12vw, 9.5rem);
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 560px;
+  border-left: 2px solid var(--accent2);
+  padding-left: 1.2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+.hero-spec-strip {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(200,144,42,0.07);
+  border-top: 1px solid rgba(200,144,42,0.18);
+  padding: 0.85rem 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+.hero-spec-strip .sep { color: var(--border); }
+
+/* ── ARTICLE BODY ── */
+.article-body {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ── SECTIONS ── */
+.section {
+  padding: 6rem 0;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 2rem;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.section.dark-section {
+  background: var(--bg2);
+  margin: 0 -2rem;
+  padding: 6rem 2rem;
+}
+.section.visible { opacity: 1; transform: translateY(0); }
+
+.section-number {
+  font-family: var(--display);
+  font-size: 4.5rem;
+  color: rgba(200,144,42,0.12);
+  line-height: 1;
+  padding-top: 0.5rem;
+  letter-spacing: -0.02em;
+}
+.section-tag {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.section-content h2 {
+  font-family: var(--display-ko);
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  color: var(--text-bright);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.8rem;
+}
+.divider {
+  width: 3rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  margin: 1rem 0 1.8rem;
+}
+.lead {
+  font-size: 1.08rem;
+  color: var(--text-bright);
+  line-height: 1.78;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+p {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.92;
+  margin-bottom: 1.2rem;
+}
+strong { color: var(--accent); font-weight: 600; }
+
+/* callout */
+.callout {
+  background: rgba(200,144,42,0.06);
+  border-left: 3px solid var(--accent);
+  padding: 1.2rem 1.5rem;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.78;
+}
+.callout-icon { color: var(--accent); margin-right: 0.4rem; }
+.callout em {
+  color: var(--text-muted);
+  font-style: normal;
+  font-size: 0.8rem;
+  display: block;
+  margin-top: 0.6rem;
+}
+
+/* timeline */
+.timeline {
+  margin: 2rem 0;
+  border-left: 1px solid var(--border);
+  padding-left: 1.5rem;
+}
+.tl-item {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 0.9rem;
+  align-items: baseline;
+}
+.tl-year {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+  min-width: 3.5rem;
+  letter-spacing: 0.05em;
+}
+.tl-text { font-size: 0.88rem; color: var(--text); }
+
+/* pull quote */
+.pull-quote {
+  font-family: var(--display-ko);
+  font-size: 1.2rem;
+  color: var(--text-bright);
+  line-height: 1.55;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem 0;
+  margin: 2rem 0;
+}
+.pull-quote cite {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+  font-style: normal;
+}
+
+/* spec grid */
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin: 2rem 0;
+}
+.spec-card {
+  background: var(--surface);
+  padding: 1.2rem 1rem;
+}
+.spec-label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.spec-value {
+  font-family: var(--display);
+  font-size: 1.9rem;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.spec-unit {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-top: 0.2rem;
+}
+
+/* compare table */
+.compare-block {
+  border: 1px solid var(--border);
+  margin: 2rem 0;
+  overflow: hidden;
+}
+.compare-head {
+  background: rgba(200,144,42,0.1);
+  padding: 0.7rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+.compare-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  gap: 1rem;
+}
+.compare-row.header {
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.compare-row:not(.header):hover { background: rgba(200,144,42,0.04); }
+
+/* media grid */
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin: 2rem 0;
+}
+.media-item {
+  background: var(--surface);
+  padding: 1.4rem 1.2rem;
+  transition: background 0.2s;
+}
+.media-item:hover { background: rgba(200,144,42,0.06); }
+.media-type {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+.media-title {
+  font-family: var(--display-ko);
+  font-size: 0.95rem;
+  color: var(--text-bright);
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+.media-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.72;
+}
+
+/* gossip list */
+.gossip-list { margin-top: 2rem; }
+.gossip-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.gossip-num {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--accent2);
+  letter-spacing: 0.05em;
+  padding-top: 0.25rem;
+}
+.gossip-body h3 {
+  font-family: var(--display-ko);
+  font-size: 1rem;
+  color: var(--text-bright);
+  margin-bottom: 0.7rem;
+  line-height: 1.4;
+}
+.gossip-body p { font-size: 0.88rem; margin-bottom: 0; }
+
+/* ── FOOTER ── */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 2rem;
+  margin-top: 4rem;
+  background: var(--bg2);
+}
+.footer-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+.footer-logo {
+  font-family: var(--display);
+  font-size: 2.5rem;
+  color: rgba(200,144,42,0.25);
+  letter-spacing: 0.2em;
+}
+.footer-info {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+.footer-info .sep { margin: 0 0.5rem; }
+.footer-copy {
+  font-size: 0.72rem;
+  color: rgba(122,112,96,0.45);
+  margin-top: 0.4rem;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .section, .section.dark-section {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+  .section-number { font-size: 2.5rem; }
+  .media-grid { grid-template-columns: 1fr; }
+  .gossip-item { grid-template-columns: 1fr; }
+  .gossip-num { font-size: 0.65rem; }
+  .hero-spec-strip { display: none; }
+  .spec-grid { grid-template-columns: repeat(2, 1fr); }
+  .compare-row { font-size: 0.78rem; }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="issue-tag">VOL.01 / 2026</div>
+      <div class="logo">GUNMAG</div>
+      <div class="issue-tag">ISSUE — AK-47</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-bg-text">AK47</div>
+    <div class="hero-content">
+      <div class="hero-label">총기 매거진 1편</div>
+      <h1 class="hero-title">
+        <span class="title-line">칼라시니코프</span>
+        <span class="title-line accent">AK-47</span>
+      </h1>
+      <p class="hero-sub">세계에서 가장 많이 만들어진 총. 혁명의 아이콘. 억압자와 피억압자가 동시에 손에 쥔 총.</p>
+    </div>
+    <div class="hero-spec-strip">
+      <span>구경 7.62×39mm</span>
+      <span class="sep">|</span>
+      <span>장탄수 30발</span>
+      <span class="sep">|</span>
+      <span>유효사거리 350m</span>
+      <span class="sep">|</span>
+      <span>발사속도 600발/분</span>
+      <span class="sep">|</span>
+      <span>생산 1947~현재</span>
+    </div>
+  </section>
+
+  <!-- ARTICLE BODY -->
+
+  <main class="article-body">
+
+```
+<!-- SECTION 01 -->
+<article class="section" id="s1">
+  <div class="section-number">01</div>
+  <div class="section-content">
+    <div class="section-tag">역사</div>
+    <h2>소련과 AK-47 — 총기의 역사</h2>
+    <div class="divider"></div>
+    <div class="lead">전쟁이 인간을 만들기도 하지만, 인간이 전쟁을 만들기도 한다. 미하일 칼라시니코프는 그 둘 사이 어딘가에 있었다.</div>
+    <p>1941년, 독소전쟁이 소련을 집어삼키던 해. 스물두 살의 전차병 미하일 칼라시니코프(Mikhail Kalashnikov)는 브랸스크 전선에서 중상을 입고 후송됐다. 야전병원 침대에 누운 그는 전우들이 독일군의 MP-40과 StG 44 앞에서 무너지는 광경을 곱씹었다. 소련군의 모신-나강(Mosin-Nagant) 볼트액션 소총은 훌륭한 총이었지만 — 느렸다. 결정적으로, 느렸다.</p>
+    <p>회복 기간 동안 그는 총기를 스케치하기 시작했다. 정규 공학 교육은 없었다. 독학으로 기계를 분해하고 재조립했다. 그 집착은 결국 1947년, 소련 국방부 채택으로 이어진다. <strong>Avtomat Kalashnikova 1947</strong>, 줄여 AK-47.</p>
+    <div class="callout">
+      <span class="callout-icon">◈</span>
+      "나는 내 나라를 지키기 위해 총을 설계했다. 테러리스트들이 그것을 사용하는 것에 대해 책임을 져야 한다면, 그것은 총기를 파는 정치인들의 책임이지 나의 책임이 아니다."
+      <em>— 미하일 칼라시니코프, 2013</em>
+    </div>
+    <p>AK-47의 기술적 계보는 독일 StG 44의 영향을 강하게 받았다. 중간탄약(intermediate cartridge) 개념, 가스 작동 방식, 절충형 유효사거리 — 이 세 가지를 소련의 환경에 최적화했다. 시베리아의 혹한, 중앙아시아의 먼지, 습지와 수렁. 어떤 환경에서도 작동해야 했다.</p>
+    <p>초기형 AK-47은 스탬핑(stamping) 금속 리시버를 사용했으나 생산 불량률이 높았다. 이를 해결하기 위해 1950년대 초 밀링(milling) 방식으로 전환됐고, 1959년 개량형 <strong>AKM(Avtomat Kalashnikova Modernizirovannyy)</strong>이 등장하면서 다시 스탬핑으로 회귀 — 이번엔 생산 기술이 따라잡은 덕분에 훨씬 가벼워졌다. 이후 등장하는 대부분의 AK 계열은 사실상 AKM의 파생형이다.</p>
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-year">1941</span><span class="tl-text">칼라시니코프, 브랸스크 전선에서 부상 후 후송</span></div>
+      <div class="tl-item"><span class="tl-year">1942</span><span class="tl-text">야전병원 회복 중 총기 설계 착수</span></div>
+      <div class="tl-item"><span class="tl-year">1947</span><span class="tl-text">소련군 채택, AK-47 공식 명명</span></div>
+      <div class="tl-item"><span class="tl-year">1956</span><span class="tl-text">헝가리 봉기 진압 시 첫 대규모 실전 투입</span></div>
+      <div class="tl-item"><span class="tl-year">1959</span><span class="tl-text">경량화 개량형 AKM 발표</span></div>
+      <div class="tl-item"><span class="tl-year">1974</span><span class="tl-text">소구경 5.45mm 탄 채택, AK-74 등장</span></div>
+      <div class="tl-item"><span class="tl-year">현재</span><span class="tl-text">추정 생산량 1억 정 이상 — 세계 최다 생산 소총</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- SECTION 02 -->
+<article class="section dark-section" id="s2">
+  <div class="section-number">02</div>
+  <div class="section-content">
+    <div class="section-tag">정치·사회</div>
+    <h2>어째서 반군의 총이 됐는가</h2>
+    <div class="divider"></div>
+    <div class="lead">총은 이념을 가리지 않는다. 하지만 역사는 AK-47을 유독 약자의 손에 쥐어줬다.</div>
+    <p>냉전 초기 소련은 AK-47을 전략적 도구로 활용했다. 위성국가와 동맹 세력에 대규모로 지원하거나 — 더 나아가 — 생산 라이선스 자체를 넘겨줬다. 이집트, 폴란드, 유고슬라비아, 중국(56식 돌격소총), 북한, 루마니아, 불가리아. 소련은 총을 팔지 않고 공장을 수출했다. 그 결과 AK-47은 단일 공급원 없이 전 세계에서 복제됐다.</p>
+    <p>냉전이 낳은 수많은 대리전(Proxy War)에서 AK-47은 양쪽 모두의 손에 들렸다. 베트남전에선 북베트남군과 베트콩의 표준 화기였고, 앙골라·모잠비크·에티오피아의 내전에서는 반정부 게릴라와 정부군이 동일한 총으로 서로를 겨눴다. 아프가니스탄에선 무자헤딘이 소련군의 AK-74를 빼앗아 그들에게 되돌려 쐈다.</p>
+    <div class="pull-quote">
+      "AK-47은 세계에서 가장 효과적이고, 가장 저렴하며, 가장 구하기 쉬운 대량살상도구다."
+      <cite>— 전 CIA 국장 로버트 게이츠</cite>
+    </div>
+    <p>반군의 총이 된 결정적 이유는 세 가지다. <strong>첫째, 내구성.</strong> 모래, 진흙, 녹, 냉기 — 어떤 환경에서도 작동한다. 훈련되지 않은 전사가 제대로 관리하지 않아도 탄피 배출이 막히는 경우가 드물다. <strong>둘째, 단순함.</strong> 분해 및 조립 부품 수가 경쟁 총기 대비 현저히 적다. 문맹자도 반나절이면 사용법을 익힌다. <strong>셋째, 접근성.</strong> 냉전 이후 소련 붕괴로 방대한 재고가 암시장에 풀렸다. 아프리카와 중동에서 AK-47 한 정의 가격은 때로 닭 한 마리보다 쌌다.</p>
+    <p>모잠비크는 독립 이후 국기에 AK-47을 새겼다. 헤즈볼라, FARC, 탈레반, ISIS, 수많은 민족해방전선의 깃발과 엠블럼에 AK의 실루엣이 등장했다. 총기 자체가 저항의 기호(sign)가 된 것이다. 아이러니하게도, 같은 그 총이 독재자들의 친위대 손에도 있었다.</p>
+  </div>
+</article>
+
+<!-- SECTION 03 -->
+<article class="section" id="s3">
+  <div class="section-number">03</div>
+  <div class="section-content">
+    <div class="section-tag">스펙</div>
+    <h2>장탄수 &amp; 성능 스펙</h2>
+    <div class="divider"></div>
+    <div class="lead">단순함은 약점이 아니다. AK-47은 '충분히 좋음'의 철학을 극한까지 밀어붙였다.</div>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="spec-label">구경</div>
+        <div class="spec-value">7.62<span class="spec-unit">×39mm</span></div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">작동 방식</div>
+        <div class="spec-value">가스<span class="spec-unit">회전 노리쇠</span></div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">장탄수</div>
+        <div class="spec-value">30<span class="spec-unit">발 (표준)</span></div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">발사 속도</div>
+        <div class="spec-value">600<span class="spec-unit">발/분</span></div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">총구 초속</div>
+        <div class="spec-value">715<span class="spec-unit">m/s</span></div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">유효 사거리</div>
+        <div class="spec-value">350<span class="spec-unit">m</span></div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">전체 길이</div>
+        <div class="spec-value">880<span class="spec-unit">mm</span></div>
+      </div>
+      <div class="spec-card">
+        <div class="spec-label">중량 (장탄)</div>
+        <div class="spec-value">4.3<span class="spec-unit">kg</span></div>
+      </div>
+    </div>
+    <p>표준 탄창은 30발짜리 바나나 탄창이지만, 75발짜리 드럼 탄창과 40발 탄창도 존재한다. 바나나 모양의 곡선형 탄창은 7.62×39mm 탄의 테이퍼(taper) 형상 때문에 필연적으로 구부러진 구조다 — 기능이 형태를 결정한 가장 유명한 예시 중 하나다.</p>
+    <p>사격 모드는 단발(Semi-Auto)과 연발(Full-Auto) 두 가지. 안전장치 겸 선택간은 큼직하게 제작돼 장갑을 낀 손으로도 조작 가능하다. 방아쇠 울림은 무겁고 거칠다 — 정밀 사격에는 불리하지만 실수로 발사될 가능성을 낮춘다.</p>
+    <div class="compare-block">
+      <div class="compare-head">AK-47 vs M16 — 냉전의 라이벌</div>
+      <div class="compare-row header"><span>항목</span><span>AK-47</span><span>M16A1</span></div>
+      <div class="compare-row"><span>구경</span><span>7.62×39mm</span><span>5.56×45mm</span></div>
+      <div class="compare-row"><span>유효사거리</span><span>350m</span><span>550m</span></div>
+      <div class="compare-row"><span>명중률</span><span>낮음</span><span>높음</span></div>
+      <div class="compare-row"><span>신뢰성</span><span>극상</span><span>초기형 불량</span></div>
+      <div class="compare-row"><span>주요 부품 수</span><span>~9개</span><span>~35개</span></div>
+      <div class="compare-row"><span>생산 단가</span><span>매우 저렴</span><span>고가</span></div>
+    </div>
+    <p>베트남전 초기 M16의 잦은 고장은 미군 사이에서 큰 논란이었다. 병사들이 전사한 북베트남군의 AK를 수거해 사용했다는 기록이 다수 남아 있다. 이는 총기 설계 철학의 차이를 극명하게 보여준다 — 정밀함 대 강인함.</p>
+  </div>
+</article>
+
+<!-- SECTION 04 -->
+<article class="section dark-section" id="s4">
+  <div class="section-number">04</div>
+  <div class="section-content">
+    <div class="section-tag">대중문화</div>
+    <h2>등장한 매체</h2>
+    <div class="divider"></div>
+    <div class="lead">AK-47은 총기가 아니라 아이콘이다. 스크린 위에서 그것은 언제나 무언가를 상징했다.</div>
+    <div class="media-grid">
+      <div class="media-item">
+        <div class="media-type">영화</div>
+        <div class="media-title">로드 오브 워 (Lord of War, 2005)</div>
+        <div class="media-desc">니콜라스 케이지 주연. 무기 밀수업자의 이야기를 다루며 오프닝에서 AK-47 탄환의 시점으로 제조→수출→전장→인체 관통까지의 과정을 보여주는 충격적 시퀀스로 유명하다. AK를 가장 직접적으로 다룬 영화.</div>
+      </div>
+      <div class="media-item">
+        <div class="media-type">영화</div>
+        <div class="media-title">블랙 호크 다운 (Black Hawk Down, 2001)</div>
+        <div class="media-desc">소말리아 민병대의 AK-47이 실사격 방식으로 세밀하게 묘사됐다. 드럼 탄창, 연발 사격 시 총구 화염, 탄피 배출 등 디테일이 현실에 가장 근접한 전쟁영화로 꼽힌다.</div>
+      </div>
+      <div class="media-item">
+        <div class="media-type">영화</div>
+        <div class="media-title">시티 오브 갓 (City of God, 2002)</div>
+        <div class="media-desc">브라질 빈민가 마약 갱단 이야기. 어린아이들이 AK를 들고 항쟁하는 장면들은 AK-47의 확산이 단지 군사적 문제가 아님을 적나라하게 보여준다.</div>
+      </div>
+      <div class="media-item">
+        <div class="media-type">드라마</div>
+        <div class="media-title">더 와이어 (The Wire, 2002–2008)</div>
+        <div class="media-desc">볼티모어 마약 조직이 AK-47을 조달하는 에피소드는 냉전 이후 암시장 무기가 미국 도시 내부로 흘러들어오는 경로를 사실적으로 묘사해 큰 반향을 일으켰다.</div>
+      </div>
+      <div class="media-item">
+        <div class="media-type">게임</div>
+        <div class="media-title">카운터스트라이크 시리즈 (1999~)</div>
+        <div class="media-desc">게임 내 'AK-47'은 200달러의 가격 대비 높은 데미지로 경제 시스템 핵심 무기다. 첫 번째 탄의 정확도가 높아 원샷을 노릴 수 있다는 전략적 특성으로 전 세계 플레이어에게 가장 익숙한 AK 이미지를 각인시켰다.</div>
+      </div>
+      <div class="media-item">
+        <div class="media-type">게임</div>
+        <div class="media-title">메탈 기어 솔리드 시리즈</div>
+        <div class="media-desc">냉전을 배경으로 한 스파이 액션 시리즈에서 AK는 적 병사의 상징적 무기로 등장한다. 특히 MGS3(Snake Eater)에서의 소련군 AKS는 시대적 고증의 수작이라는 평가를 받는다.</div>
+      </div>
+      <div class="media-item">
+        <div class="media-type">음악</div>
+        <div class="media-title">힙합 씬</div>
+        <div class="media-desc">Kendrick Lamar, Jay-Z, 2Pac 등 수많은 아티스트가 가사에 AK를 등장시켰다. 권력, 거리, 생존의 은유로 사용되며 총기 자체보다 그것이 상징하는 사회적 맥락을 표현하는 언어가 됐다.</div>
+      </div>
+      <div class="media-item">
+        <div class="media-type">다큐</div>
+        <div class="media-title">AK-47: 세계에서 가장 위험한 총 (PBS)</div>
+        <div class="media-desc">냉전부터 현대 분쟁지역까지 AK-47의 전파 경로를 추적. 칼라시니코프 본인의 인터뷰와 함께 총기가 어떻게 정치적 도구로 기능하는지를 심층 분석했다.</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- SECTION 05 -->
+<article class="section" id="s5">
+  <div class="section-number">05</div>
+  <div class="section-content">
+    <div class="section-tag">가십</div>
+    <h2>알려지지 않은 이야기들</h2>
+    <div class="divider"></div>
+    <div class="lead">이 총에는 스펙북에 없는 이야기들이 있다.</div>
+    <div class="gossip-list">
+      <div class="gossip-item">
+        <div class="gossip-num">G·01</div>
+        <div class="gossip-body">
+          <h3>칼라시니코프는 죽을 때까지 돈을 못 받았다</h3>
+          <p>소련 체제에서 발명가 개인은 특허 수익을 받을 수 없었다. AK-47이 전 세계에서 수천만 정 이상 생산되는 동안 칼라시니코프 본인에게 들어온 로열티는 공식적으로 0루블이었다. 2000년대 들어 러시아 정부가 명예와 훈장을 수여했지만, 그가 2013년 94세로 사망할 때까지 경제적 보상은 극히 미미했다. 반면 유진 스토너(M16 설계자)는 특허 수익으로 부유하게 살았다. 총기 설계 역사의 가장 씁쓸한 대비.</p>
+        </div>
+      </div>
+      <div class="gossip-item">
+        <div class="gossip-num">G·02</div>
+        <div class="gossip-body">
+          <h3>오사마 빈 라덴의 황금 AK</h3>
+          <p>알카에다 선전 영상에서 오사마 빈 라덴 옆에는 항상 황금색 또는 크롬 도금된 AK-47이 놓여 있었다. 이후 아프가니스탄과 중동의 군벌·민병대 지도자들 사이에서 도금 AK는 권력과 지위의 상징이 됐다. 이라크 전쟁 당시 사담 후세인의 경호원들도 도금 AK를 사용했으며, 우다이 후세인(사담의 아들)은 황금 AK 컬렉션을 보유했던 것으로 알려져 있다.</p>
+        </div>
+      </div>
+      <div class="gossip-item">
+        <div class="gossip-num">G·03</div>
+        <div class="gossip-body">
+          <h3>모잠비크 국기 속의 AK</h3>
+          <p>현재까지도 국기에 AK-47이 그려진 국가는 모잠비크가 유일하다. 1975년 포르투갈로부터 독립한 뒤, 독립을 이끈 FRELIMO 해방전선의 상징으로 AK-47이 국기에 채택됐다. 2005년 국기 도안 교체 논의가 있었지만 "역사적 상징"이라는 이유로 유지됐다. 아이러니하게도 현재 모잠비크는 FRELIMO 정권에 반대하는 반군(RENAMO)도 AK-47로 무장하고 있다.</p>
+        </div>
+      </div>
+      <div class="gossip-item">
+        <div class="gossip-num">G·04</div>
+        <div class="gossip-body">
+          <h3>바나나 탄창의 원조 논쟁</h3>
+          <p>AK-47의 트레이드마크인 곡선형(바나나형) 탄창은 사실 AK가 최초가 아니다. 독일의 StG 44도 유사한 곡선형 탄창을 사용했다. 그러나 AK의 탄창이 더 극적으로 구부러진 이유는 7.62×39mm 탄의 테이퍼가 더 크기 때문이다. 현재 이 디자인은 너무나 유명해져 '바나나 탄창'이라는 표현 자체가 AK의 동의어처럼 쓰인다. 미국 소총 동호인들 사이에선 "어떤 총이든 AK 탄창이 어울려 보이면 멋있어 보인다"는 우스갯소리가 있다.</p>
+        </div>
+      </div>
+      <div class="gossip-item">
+        <div class="gossip-num">G·05</div>
+        <div class="gossip-body">
+          <h3>칼라시니코프 보드카</h3>
+          <p>2004년 러시아에서 'Kalashnikov' 브랜드 보드카가 출시됐다. AK-47 모양의 병에 담긴 이 보드카는 유럽과 미주에 수출됐으나 총기 모양 주류에 대한 윤리적 논란으로 여러 국가에서 판매가 제한됐다. 칼라시니코프 본인은 이 브랜드 계약에서도 이렇다 할 수익을 얻지 못한 것으로 알려져 있다. 사후엔 그의 이름을 딴 AK-47 버거(모스크바 패스트푸드 체인), 향수, 의류 라인도 등장했다.</p>
+        </div>
+      </div>
+      <div class="gossip-item">
+        <div class="gossip-num">G·06</div>
+        <div class="gossip-body">
+          <h3>진짜 AK-47은 거의 없다</h3>
+          <p>총기 애호가들 사이의 유명한 사실 — 세계적으로 유통되는 "AK-47"의 대부분은 실제 AK-47이 아니라 AKM 또는 그 파생형이다. 오리지널 AK-47은 1950년대 중반 이후 생산이 중단됐기 때문이다. 그러나 AKM이라는 명칭은 대중에게 인식되지 않았고, 모든 바나나 탄창 소총을 "AK-47"이라고 부르는 관습이 굳어졌다. 언론의 총기 보도에서 AKM을 AK-47로 오기재하는 것은 현재도 일상적이다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+```
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">GUNMAG</div>
+      <div class="footer-info">
+        <span>VOL.01 — AK-47 칼라시니코프</span>
+        <span class="sep">·</span>
+        <span>NEXT ISSUE: M16 &amp; AR-15</span>
+      </div>
+      <div class="footer-copy">본 콘텐츠는 역사·문화적 목적의 정보 제공입니다.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const sections = document.querySelectorAll('.section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.07 });
+    sections.forEach(s => observer.observe(s));
+
+    // Header glow on scroll
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.style.borderBottomColor = window.scrollY > 60
+        ? 'rgba(200,144,42,0.22)'
+        : 'rgba(46,42,36,1)';
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
